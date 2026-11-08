@@ -1,0 +1,22 @@
+ Container cassandra-homework-c2-1 Running 
+ Container cassandra-homework-c3-1 Running 
+ Container cassandra-homework-c1-1 Running 
+ Container cassandra-homework-c2-1 Waiting 
+ Container cassandra-homework-c3-1 Waiting 
+ Container cassandra-homework-c1-1 Waiting 
+ Container cassandra-homework-c2-1 Healthy 
+ Container cassandra-homework-c3-1 Healthy 
+ Container cassandra-homework-c1-1 Healthy 
+ Container cassandra-homework-init-1 Starting 
+ Container cassandra-homework-init-1 Started 
+ Container cassandra-homework-init-1 Waiting 
+ Container cassandra-homework-init-1 Exited 
+ Container cassandra-homework-lab-run-0648ddde4b05 Creating 
+ Container cassandra-homework-lab-run-0648ddde4b05 Created 
+PASS user_actions: TWCS
+PASS опции TWCS содержат окно (unit/size)
+PASS default_time_to_live = 2592000 (30 дней)
+PASS до истечения 5 строк
+PASS после истечения партиция пуста
+compaction: TWCS и TTL настроены, до истечения 5 строк, после истечения 0 (детали - в results/results.json, раздел artifacts.compaction)
+COMPLETE compaction (всего проверок: 5)

@@ -1,0 +1,6 @@
+
+ table_name   | compaction                                                                                                                                                                                 | default_time_to_live | gc_grace_seconds
+--------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+----------------------+------------------
+ user_actions | {'class': 'org.apache.cassandra.db.compaction.TimeWindowCompactionStrategy', 'compaction_window_size': '1', 'compaction_window_unit': 'DAYS', 'max_threshold': '32', 'min_threshold': '4'} |              2592000 |           864000
+
+(1 rows)

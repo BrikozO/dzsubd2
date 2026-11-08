@@ -1,0 +1,16 @@
+ Container cassandra-homework-c1-1 Running 
+ Container cassandra-homework-c2-1 Running 
+ Container cassandra-homework-c3-1 Running 
+ Container cassandra-homework-c3-1 Waiting 
+ Container cassandra-homework-c1-1 Waiting 
+ Container cassandra-homework-c2-1 Waiting 
+ Container cassandra-homework-c2-1 Healthy 
+ Container cassandra-homework-c1-1 Healthy 
+ Container cassandra-homework-c3-1 Healthy 
+ Container cassandra-homework-init-1 Starting 
+ Container cassandra-homework-init-1 Started 
+ Container cassandra-homework-init-1 Waiting 
+ Container cassandra-homework-init-1 Exited 
+ Container cassandra-homework-lab-run-d7d4b2ac7724 Creating 
+ Container cassandra-homework-lab-run-d7d4b2ac7724 Created 
+cassandra-driver 3.29.0

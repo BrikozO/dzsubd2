@@ -1,0 +1,46 @@
+ Container cassandra-homework-c1-1 Running 
+ Container cassandra-homework-c2-1 Running 
+ Container cassandra-homework-c3-1 Running 
+ Container cassandra-homework-c3-1 Waiting 
+ Container cassandra-homework-c1-1 Waiting 
+ Container cassandra-homework-c2-1 Waiting 
+ Container cassandra-homework-c3-1 Healthy 
+ Container cassandra-homework-c1-1 Healthy 
+ Container cassandra-homework-c2-1 Healthy 
+ Container cassandra-homework-init-1 Starting 
+ Container cassandra-homework-init-1 Started 
+ Container cassandra-homework-init-1 Waiting 
+ Container cassandra-homework-init-1 Exited 
+ Container cassandra-homework-lab-run-585a1ea29729 Creating 
+ Container cassandra-homework-lab-run-585a1ea29729 Created 
+Контрольные данные сценария data
+  Пользователь: user_id = 1001
+  События: event_time = 2026-01-01T00:00:00Z + i минут, i = 0..19
+  event_type: циклично login / purchase / view (по индексу i)
+  payload: {"seq": i}
+  Ожидания: 20 событий, чтение 5 последних - убывание времени,
+            первое = событие i=19 (purchase), последнее = i=15.
+
+Сценарий bulk
+  Вставка 10 000 событий пользователя user_id = 1001 на уровне ONE
+  в обе таблицы (user_actions и user_actions_none) - чтобы после
+  bash ops.sh tablestats сравнение размера SSTable было честным.
+
+Сценарий compaction
+  TWCS для user_actions и TTL 30 дней проверяются по system_schema,
+  затем - TTL-эксперимент харнесса: 5 строк с TTL 5 секунд для
+  user_id = 3001, до истечения их видно, после истечения партиция пуста.
+
+Сценарий consistency
+  Запись 1000 событий на ONE (user 2001) и на QUORUM (user 2002),
+  чтение 20 последних на каждом уровне. Каждый замер - 6 прогонов,
+  первый идёт в прогрев, итог - медиана оставшихся пяти; медианы
+  и отдельные прогоны сохраняются в метрики (таблица для README).
+
+Ручные шаги (nodetool), до сценария metrics:
+  bash ops.sh tablestats  -> results/tablestats.txt, results/tablestats_plain.txt
+  bash ops.sh compact     -> results/compaction.txt
+  bash ops.sh repair      -> results/repair.txt
+  В файлах tablestats по таблицам проверяются токены
+  'Bloom filter false ratio' и 'Space used (total)': команда tablestats
+  пришла на смену устаревшей cfstats (начиная с Cassandra 4.0).
