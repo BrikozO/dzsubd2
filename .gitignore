@@ -1,7 +1,12 @@
+.idea/
 .venv/
+.DS_Store
 __pycache__/
 *.py[cod]
-.idea/
-.DS_Store
-results/*.tmp
-results/logs/initial-run/
+
+# Локальные материалы курса и данные стенда
+*listening_events.csv
+*listening_events.csv.gz
+стенд/data/
+стенд/.env
+Неделя*Clickhouse*.pdf

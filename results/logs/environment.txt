@@ -1,5 +1,0 @@
-Darwin arm64
-Docker client=29.8.2 server=29.8.2 context=orbstack
-Docker Compose version v5.5.0
-Architecture=aarch64 CPUs=14 MemoryBytes=12598894592
-Image=sha256:a314b90e2ec2f52bbeba5ef4323039a5b927d743e64bd5ccf73ff1ecb7f99de7 Architecture=arm64 Digests=["cassandra@sha256:93f9a71ef04e370f754c78c78871648dfce8023958a455298d6a689caa607182"]

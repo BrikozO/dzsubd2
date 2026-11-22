@@ -1,6 +1,0 @@
- Container cassandra-homework-lab-run-4518ac96c429 Creating 
- Container cassandra-homework-lab-run-4518ac96c429 Created 
-user_id=4001, вставлено=100
- Container cassandra-homework-lab-run-e717f37a3b3a Creating 
- Container cassandra-homework-lab-run-e717f37a3b3a Created 
-user_id=4002, вставлено=100
