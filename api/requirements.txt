@@ -1,0 +1,4 @@
+fastapi==0.121.3
+uvicorn==0.38.0
+python-multipart==0.0.22
+boto3==1.40.61

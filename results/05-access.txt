@@ -1,0 +1,4 @@
+anonymous GET public/example.txt 200
+anonymous GET docs/user-12345/originals/contract.pdf 403
+GET /documents/contract/url  owner='user-12345'  HTTP 200
+signed GET docs/user-12345/originals/contract.pdf 200 X-Amz-Expires=3600, signature verified by MinIO

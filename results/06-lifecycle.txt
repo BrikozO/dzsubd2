@@ -1,0 +1,8 @@
+{"ID": "ExpireOldVersions", "Filter": {"Prefix": "docs/"}, "Status": "Enabled", "NoncurrentVersionExpiration": {"NoncurrentDays": 7}}
+{"ID": "TransitionConverted", "Filter": {"And": {"Prefix": "docs/", "Tags": [{"Key": "type", "Value": "converted"}]}}, "Status": "Enabled", "Transitions": [{"Days": 1, "StorageClass": "COLD"}]}
+{"Expiration": {"Days": 30}, "ID": "ExpireTemporary", "Filter": {"Prefix": "tmp/"}, "Status": "Enabled"}
+┌────┬─────┬────────────────┬─────────────┬──────┬───────────┬─────────────┐
+│Name│Type │    Endpoint    │   Bucket    │Prefix│  Region   │Storage-Class│
+├────┼─────┼────────────────┼─────────────┼──────┼───────────┼─────────────┤
+│COLD│minio│http://cold:9000│docvault-cold│  -   │ru-central1│      -      │
+└────┴─────┴────────────────┴─────────────┴──────┴───────────┴─────────────┘

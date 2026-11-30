@@ -1,0 +1,23 @@
+●  minio:9000
+   Uptime: 29 seconds
+   Version: 2025-04-22T22:12:26Z
+   Network: 1/1 OK
+   Drives: 4/4 OK
+   Pool: 1
+
+┌──────┬────────────────────────┬─────────────────────┬──────────────┐
+│ Pool │ Drives Usage           │ Erasure stripe size │ Erasure sets │
+│ 1st  │ 26.1% (total: 1.8 TiB) │ 4                   │ 1            │
+└──────┴────────────────────────┴─────────────────────┴──────────────┘
+
+0 B Used, 2 Buckets, 0 Objects
+4 drives online, 0 drives offline, EC:2
+=== Проверка (S3=http://minio:9000, API=http://api:8000) ===
+[OK]   MinIO доступен
+
+=== 1. Инфраструктура ===
+[OK]   бакет docvault доступен
+[OK]   4 диска примонтированы (drive1..drive4)
+[OK]   mc admin info: диски online
+
+=== PASS=4 FAIL=0 SKIP=0 ===

@@ -4,9 +4,8 @@
 __pycache__/
 *.py[cod]
 
-# Локальные материалы курса и данные стенда
-*listening_events.csv
-*listening_events.csv.gz
-стенд/data/
-стенд/.env
-Неделя*Clickhouse*.pdf
+# Материалы LMS и локальные диски MinIO
+/Неделя 12*.pdf
+/Неделя 12*.zip
+/drive[1-4]/
+/.docvault-replay/

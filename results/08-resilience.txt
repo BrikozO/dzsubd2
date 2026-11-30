@@ -1,0 +1,54 @@
+=== EC test ===
+md5 до: 15d72613d5bdffa3a26cdbd6d871cb15  -
+Остановка MinIO, удаление drive3...
+s3-minio
+s3-minio
+md5 после : 15d72613d5bdffa3a26cdbd6d871cb15  -
+MATCH
+[Green  ->  Green] docvault/
+[Yellow -> Yellow] docvault/docs/demo-api/converted/text/d4548539-039f-47a2-9c36-76c649f85852.txt
+[Yellow -> Yellow] docvault/docs/demo-api/originals/d4548539-039f-47a2-9c36-76c649f85852.pdf
+[Yellow -> Yellow] docvault/docs/erasure-test/originals/test.pdf
+[Yellow -> Yellow] docvault/docs/user-12345/converted/text/big.txt
+[Yellow -> Yellow] docvault/docs/user-12345/converted/text/contract.txt
+[Yellow -> Yellow] docvault/docs/user-12345/converted/text/d46085f5-6255-4e9a-8b9b-6a0d75eda7dd.txt
+[Yellow -> Yellow] docvault/docs/user-12345/originals/big.pdf
+[Yellow -> Yellow] docvault/docs/user-12345/originals/contract.pdf
+[Yellow -> Yellow] docvault/docs/user-12345/originals/contract.pdf
+[Yellow -> Yellow] docvault/docs/user-12345/originals/contract.pdf
+[Yellow -> Yellow] docvault/docs/user-12345/originals/d46085f5-6255-4e9a-8b9b-6a0d75eda7dd.pdf
+[Yellow -> Yellow] docvault/public/example.txt
+Healed:	0/12 objects; 49 MiB in 1s
+
+Original PDF: 286 bytes, MD5 15d72613d5bdffa3a26cdbd6d871cb15
+S3 after disk loss: 286 bytes, MD5 15d72613d5bdffa3a26cdbd6d871cb15
+[Green  ->  Green] docvault/
+[Green  ->  Green] docvault/analytics/2026-11-30/audit_report.csv
+[Green  ->  Green] docvault/analytics/2026-11-30/audit_report.csv
+[Green  ->  Green] docvault/analytics/2026-11-30/audit_report.csv
+[Green  ->  Green] docvault/docs/api-check-user/originals/b202262e-e87c-45a9-8f0e-d3146f8af449.pdf
+[Green  ->  Green] docvault/docs/api-check-user/originals/b202262e-e87c-45a9-8f0e-d3146f8af449.pdf
+[Green  ->  Green] docvault/docs/check-0add430f/converted/text/test.txt
+[Green  ->  Green] docvault/docs/check-0add430f/converted/text/test.txt
+[Green  ->  Green] docvault/docs/check-0add430f/originals/test.pdf
+[Green  ->  Green] docvault/docs/check-0add430f/originals/test.pdf
+[Green  ->  Green] docvault/docs/demo-api/converted/text/d4548539-039f-47a2-9c36-76c649f85852.txt
+[Green  ->  Green] docvault/docs/demo-api/originals/d4548539-039f-47a2-9c36-76c649f85852.pdf
+[Green  ->  Green] docvault/docs/erasure-test/originals/test.pdf
+[Green  ->  Green] docvault/docs/user-12345/converted/text/big.txt
+[Green  ->  Green] docvault/docs/user-12345/converted/text/contract.txt
+[Green  ->  Green] docvault/docs/user-12345/converted/text/d46085f5-6255-4e9a-8b9b-6a0d75eda7dd.txt
+[Green  ->  Green] docvault/docs/user-12345/originals/big.pdf
+[Green  ->  Green] docvault/docs/user-12345/originals/contract.pdf
+[Green  ->  Green] docvault/docs/user-12345/originals/contract.pdf
+[Green  ->  Green] docvault/docs/user-12345/originals/contract.pdf
+[Green  ->  Green] docvault/docs/user-12345/originals/d46085f5-6255-4e9a-8b9b-6a0d75eda7dd.pdf
+[Green  ->  Green] docvault/public/example.txt
+Healed:	0/21 objects; 49 MiB in 1s
+=== Проверка (S3=http://minio:9000, API=http://api:8000) ===
+[OK]   MinIO доступен
+
+=== 8. Erasure Coding ===
+[OK]   EC-файл доступен после потери диска
+
+=== PASS=2 FAIL=0 SKIP=0 ===

@@ -1,0 +1,60 @@
+=== Проверка (S3=http://minio:9000, API=http://api:8000) ===
+[OK]   MinIO доступен
+
+=== 1. Инфраструктура ===
+[OK]   бакет docvault доступен
+[OK]   4 диска примонтированы (drive1..drive4)
+[OK]   mc admin info: диски online
+
+=== 2. Структура и метаданные ===
+[OK]   docs/user-12345/originals/contract.pdf существует
+[OK]   owner=user-12345
+[OK]   filename задан
+[OK]   content-type=application/pdf
+[OK]   tag type=original
+[OK]   tag visibility=private
+[OK]   public/example.txt существует
+
+=== 3. Версионирование ===
+[OK]   версионирование включено
+[OK]   3 версий (≥3)
+[SKIP] нет delete marker (удалите contract.pdf для проверки restore)
+
+=== 4. Multipart ===
+[OK]   multipart docs/user-12345/originals/big.pdf: 10 частей
+
+=== 5. Presigned + policy ===
+[OK]   presigned TTL=3600
+[OK]   public/example.txt анонимно → 200
+[OK]   originals закрыт (403)
+
+=== 6. Lifecycle ===
+[OK]   ExpireOldVersions: NoncurrentDays=7
+[FAIL] TransitionConverted: нет Transition
+[OK]   TransitionConverted: filter type=converted
+[OK]   уровень хранения COLD зарегистрирован
+
+=== 7. События + конвертация (E2E) ===
+[OK]   event rule настроен
+  загрузка docs/check-dac790e9/originals/test.pdf, ждем worker (до 30 с.)...
+[OK]   worker сконвертировал docs/check-dac790e9/converted/text/test.txt
+
+=== 8. Erasure Coding ===
+[OK]   EC-файл доступен после потери диска
+
+=== 9. S3 Select ===
+[OK]   POST /api/v1/analytics/rebuild → 200
+  ключ analytics/2026-11-30/audit_report.csv
+[FAIL] GROUP BY owner: An error occurred (ParseSelectFailure) when calling the SelectObjectContent operation: 1:53: unexpected token "GROUP"
+[FAIL] GROUP BY type: An error occurred (ParseSelectFailure) when calling the SelectObjectContent operation: 1:71: unexpected token "GROUP"
+
+=== 10. REST API ===
+[OK]   GET /documents → 200
+[OK]   POST /documents → 200, doc_id=4fd26907-d3d5-40fb-a02e-298eafa23f8c
+[OK]   файл появился в S3 (1 шт.)
+[OK]   POST не-PDF → 415 + UNSUPPORTED_FORMAT
+[OK]   GET /url owner → 200, TTL=3600
+[OK]   GET /url attacker → 404 (доступа нет)
+[OK]   POST /analytics/rebuild → 200
+
+=== PASS=31 FAIL=3 SKIP=1 ===

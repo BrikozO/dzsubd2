@@ -1,0 +1,8 @@
+arn:minio:sqs::primary:webhook   s3:ObjectCreated:*   Filter: prefix="docs/"suffix=".pdf"
+POST /documents  owner='user-12345'  HTTP 201
+PDF: docs/user-12345/originals/d46085f5-6255-4e9a-8b9b-6a0d75eda7dd.pdf
+TXT:
+docs/user-12345/converted/text/d46085f5-6255-4e9a-8b9b-6a0d75eda7dd.txt
+'DocVault event 9225be18f201'
+{'owner': 'user-12345', 'source': 'd46085f5-6255-4e9a-8b9b-6a0d75eda7dd'}
+{'type': 'converted', 'visibility': 'private'}

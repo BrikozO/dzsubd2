@@ -1,0 +1,15 @@
+Version 3351c2d7-bbd9-4ead-aad1-df10441b8199 latest: True
+Version 88de7690-9db6-4bbd-b93b-ce1682eeed62 latest: False
+Version ca2f2e55-47d8-4f86-8918-b9b4f14f68fc latest: False
+Delete marker 200ddbf8-7178-4d60-a80d-39d73ee2e72b
+=== Проверка (S3=http://minio:9000, API=http://api:8000) ===
+[OK]   MinIO доступен
+
+=== 3. Версионирование ===
+[OK]   версионирование включено
+[OK]   3 версий (≥3)
+[OK]   delete marker есть
+[OK]   restore by versionId: объект снова доступен
+
+=== PASS=5 FAIL=0 SKIP=0 ===
+Restored PDF, SHA256: 638907585168f14c30269292048f883ab546b7987f4d43ab57d328d45020b83c

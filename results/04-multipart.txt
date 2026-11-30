@@ -1,0 +1,4 @@
+docs/user-12345/originals/big.pdf
+52,364,390 bytes
+ETag="a9080e72e31994f50d90e42b4e341920-10"
+10 parts, part size 5 MiB

@@ -1,0 +1,13 @@
+POST /analytics/rebuild  owner='user-12345'  HTTP 200
+analytics/2026-11-30/audit_report.csv
+owner,type,size_bytes
+owner: COUNT(*)
+  (empty): 2
+  demo-api: 2
+  erasure-test: 1
+  user-12345: 6
+type: SUM(CAST(s.size_bytes AS INT))
+  (empty): 545
+  converted: 88
+  original: 52366686
+S3 Select results match independent CSV counts and sums.

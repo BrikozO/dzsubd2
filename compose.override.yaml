@@ -1,0 +1,45 @@
+services:
+  minio:
+    volumes:
+      - ${DOCVAULT_DISKS:-.}/drive1:/data1
+      - ${DOCVAULT_DISKS:-.}/drive2:/data2
+      - ${DOCVAULT_DISKS:-.}/drive3:/data3
+      - ${DOCVAULT_DISKS:-.}/drive4:/data4
+    ports: !override
+      - "127.0.0.1:9000:9000"
+      - "127.0.0.1:9001:9001"
+    environment:
+      MINIO_REGION_NAME: ru-central1
+  cold:
+    image: gowah/minio:RELEASE.2025-04-22T22-12-26Z
+    command: server /data
+    networks: [s3-net]
+    volumes: [cold-data:/data]
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin
+      MINIO_REGION_NAME: ru-central1
+  helper:
+    profiles: [tools]
+    volumes:
+      - ${DOCVAULT_DISKS:-.}/drive1:/app/drive1
+      - ${DOCVAULT_DISKS:-.}/drive2:/app/drive2
+      - ${DOCVAULT_DISKS:-.}/drive3:/app/drive3
+      - ${DOCVAULT_DISKS:-.}/drive4:/app/drive4
+    environment:
+      REST_API: http://api:8000
+      MC_HOST_local: http://minioadmin:minioadmin@minio:9000
+  api:
+    build: ./api
+    depends_on: [minio]
+    networks: [s3-net]
+    ports: ["127.0.0.1:8000:8000"]
+    environment:
+      S3_ENDPOINT: http://minio:9000
+      S3_PUBLIC_ENDPOINT: http://localhost:9000
+      AWS_ACCESS_KEY_ID: minioadmin
+      AWS_SECRET_ACCESS_KEY: minioadmin
+      AWS_DEFAULT_REGION: ru-central1
+
+volumes:
+  cold-data:

@@ -1,0 +1,13 @@
+POST /documents  owner='demo-api'  HTTP 201
+GET /documents  owner='demo-api'  HTTP 200
+{"doc_id": "d4548539-039f-47a2-9c36-76c649f85852", "filename": "Договор.pdf", "size": 746, "uploaded_at": "2026-11-30T10:25:12+00:00"}
+GET /documents/d4548539-039f-47a2-9c36-76c649f85852/url  owner='demo-api'  HTTP 200
+GET /documents/d4548539-039f-47a2-9c36-76c649f85852/url  owner='demo-other'  HTTP 404
+GET /documents  owner='demo-other'  HTTP 200
+GET /documents  owner=None  HTTP 401
+GET /documents  owner='bad/key'  HTTP 401
+GET /documents  owner='two words'  HTTP 401
+POST /documents  owner='demo-api'  HTTP 415
+test.txt application/pdf {'error': 'UNSUPPORTED_FORMAT'}
+POST /documents  owner='demo-api'  HTTP 415
+test.pdf text/plain {'error': 'UNSUPPORTED_FORMAT'}

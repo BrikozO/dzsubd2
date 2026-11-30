@@ -1,0 +1,5 @@
+docs/user-12345/originals/contract.pdf
+application/pdf
+{'filename': 'contract.pdf', 'owner': 'user-12345'}
+{'type': 'original', 'visibility': 'private'}
+public/example.txt: 15 bytes
